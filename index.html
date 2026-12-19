@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Gym Training for Fat Loss, 8 Weeks — Mostafa Shelpaya</title>
 <meta name="description" content="Eight weeks, five days a week: push, pull, legs, upper, lower. A gym program for fat loss, in English and Arabic.">
-<meta name="theme-color" content="#f4efec">
+<meta name="theme-color" content="#0b0e13">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231f1d1a'/%3E%3Cpath d='M9 22V13a3 3 0 0 1 6 0v9M17 22v-6a3 3 0 0 1 6 0v6' stroke='%23fff' stroke-width='2.4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
 <style>
 *, *::before, *::after { box-sizing: border-box; }
@@ -214,6 +214,184 @@ figure.fig.big svg { max-height: 260px; }
 /* rep counter counts up */
 .rep-now { font-variant-numeric: tabular-nums; }
 .rep-target { font-size: .42em; font-weight: 700; color: #8a8175; letter-spacing: 0; margin-left: .08em; }
+
+</style>
+<style>
+/* Dark theme — matches the coaching site (dark ground, one green accent).
+   Colours and typefaces only: no layout, spacing or behaviour changes. */
+
+@font-face {
+    font-family: 'Instrument Serif';
+    src: url('./fonts/InstrumentSerif-400.woff2') format('woff2');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+@font-face {
+    font-family: 'InterVar';
+    src: url('./fonts/Inter-var.woff2') format('woff2');
+    font-weight: 100 900;
+    font-style: normal;
+    font-display: swap;
+}
+
+:root {
+    color-scheme: dark;
+    --ds-background-1: #12161c;
+    --ds-background-2: #0b0e13;
+    --ds-background-3: #1c222a;
+    --ds-page: #0b0e13;
+    --ds-foreground-1: #f1f4f3;
+    --ds-foreground-2: rgba(241, 244, 243, .72);
+    --ds-foreground-3: rgba(241, 244, 243, .5);
+    --ds-foreground-4: rgba(241, 244, 243, .2);
+    --ds-foreground-5: rgba(241, 244, 243, .06);
+    --ds-ink: #f1f4f3;
+    --ds-ink-2: rgba(241, 244, 243, .72);
+    --ds-ink-3: rgba(241, 244, 243, .5);
+    --ds-ink-4: rgba(241, 244, 243, .2);
+    --ds-hairline: rgba(241, 244, 243, .14);
+    --ds-primary: #12b981;
+    --ds-on-primary: #0b0e13;
+    --ds-success: #12b981;
+    --ds-success-wash: rgba(18, 185, 129, .12);
+    --ds-teal: #12b981;
+    --ds-muted: #161b22;
+    --ds-raised: #161b22;
+    --ds-scrim: rgba(3, 6, 10, .72);
+    --ds-ring: 0 0 0 1px rgba(241, 244, 243, .08);
+    --ds-elevation-0: 0 1px 2px rgba(0, 0, 0, .4);
+    --ds-elevation-1: 0 2px 6px rgba(0, 0, 0, .45);
+    --ds-elevation-2: 0 0 0 1px rgba(241, 244, 243, .08), 0 10px 24px rgba(0, 0, 0, .5);
+    --ds-elevation-3: 0 16px 48px rgba(0, 0, 0, .6);
+    --ds-lift: 0 1px 2px rgba(0, 0, 0, .4);
+    --ds-font-display: 'Instrument Serif', Georgia, serif;
+    --ds-font-text: 'InterVar', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+}
+
+body {
+    background: #0b0e13;
+    color: #f1f4f3;
+    font-family: 'InterVar', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, .h-en, .sheet-h, .done-h, .today-big, .save-code, .num {
+    font-family: 'Instrument Serif', Georgia, serif;
+    font-weight: 400;
+    letter-spacing: -.01em;
+}
+
+/* bilingual helper text */
+.bi-ar { color: #8a9199; }
+.btn .bi-ar { color: rgba(11, 14, 19, .72); }
+.btn.ghost .bi-ar { color: #8a9199; }
+.brand { color: #12b981; letter-spacing: .22em; }
+.h-ar { color: #a9b0b6; }
+
+/* header + home */
+.hero-row { background: #12161c; box-shadow: inset 0 0 0 1px rgba(241, 244, 243, .08); }
+.fact span { color: #a9b0b6; }
+.today { background: #12161c; box-shadow: inset 0 0 0 1px rgba(241, 244, 243, .08); }
+.today-top { color: #8a9199; }
+.today-ar { color: #a9b0b6; }
+.today-sub { color: #7d858c; }
+.prog { background: rgba(241, 244, 243, .1); }
+.prog span { background: #12b981; }
+.plan li { border-bottom-color: rgba(241, 244, 243, .1); }
+.plan-ar { color: #8a9199; }
+
+/* controls */
+.btn { background: #12b981; color: #0b0e13; }
+.btn.ghost { background: transparent; color: #f1f4f3; box-shadow: inset 0 0 0 1px rgba(241, 244, 243, .2); }
+.lnk { background: #161b22; color: #ccd1cf; }
+.warn { color: #e08b7d; }
+.back { color: #ccd1cf; }
+
+/* session runner */
+.run-meta { color: #8a9199; }
+.run-count { color: #8a9199; }
+.run-bar { background: rgba(241, 244, 243, .1); }
+.run-bar span { background: #12b981; }
+.rn-ar { color: #a9b0b6; }
+.clip { background: #12161c; }
+.num.rest { color: #8a9199; }
+.unit { color: #8a9199; }
+.cue { color: #f1f4f3; }
+.cue span + span { color: #a9b0b6; }
+.sub { color: #8a9199; }
+.vid-link a { color: #f1f4f3; border-bottom-color: rgba(18, 185, 129, .5); }
+.done-mark-sm { color: #12b981; }
+
+/* rows and ticks */
+.row { background: #161b22; color: #ccd1cf; }
+.row-ar { color: #8a9199; }
+.row.on .row-en { color: #7d858c; }
+.row.on .row-tick { background: #12b981; border-color: #12b981; color: #0b0e13; }
+.row-tick { border-color: rgba(241, 244, 243, .28); }
+.tick { background: rgba(241, 244, 243, .16); }
+.tick.cur { background: #0b0e13; box-shadow: inset 0 0 0 2px #12b981; }
+.tick.on { background: #12b981; }
+
+/* done */
+.done-mark { color: #12b981; }
+.done-h-ar { color: #a9b0b6; }
+.done-sub { color: #a9b0b6; }
+.done-next { color: #7d858c; }
+
+/* sheets and reference */
+.test { border-bottom-color: rgba(241, 244, 243, .1); }
+.pass { color: #a9b0b6; }
+.ph-n { background: rgba(241, 244, 243, .1); }
+.ph.now .ph-n { background: #12b981; color: #0b0e13; }
+.ph-weeks { color: #8a9199; }
+.ph-drills li { color: #ccd1cf; }
+.diagram { background: #12161c; }
+.coach-list { color: #ccd1cf; }
+.coach-list li { border-bottom-color: rgba(241, 244, 243, .1); }
+.coach-list li .row-ar { color: #a9b0b6; }
+.note { color: #a9b0b6; }
+.src { color: #8a9199; }
+
+/* save code */
+.save { background: #12161c; border-color: rgba(241, 244, 243, .14); }
+.save-h { color: #8a9199; }
+.save-code { color: #f1f4f3; }
+.save-p, .save-p.ar-p { color: #a9b0b6; }
+.code-in { background: #0f141a; border-color: rgba(241, 244, 243, .2); color: #f1f4f3; }
+
+/* kit surfaces that carry a light literal */
+.artifact-card, .file-card { background: #0b0e13; }
+
+/* first-open note for anyone arriving from the old link */
+.oldlink { margin: 10px 0 0; font-size: 12.5px; line-height: 1.55; color: #8a9199; text-align: center; }
+.oldlink .bi { align-items: center; }
+.oldlink .bi-ar { color: #8a9199; font-size: 11.5px; }
+
+/* line-art figures and clips are drawn dark-on-white: invert them for the dark ground */
+.hero-fig, .clip, .diagram { filter: invert(1) hue-rotate(180deg); }
+
+/* screen changes: a short fade-and-lift, nothing that blocks a tap */
+@keyframes screen-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.home, .run, .done, .sheet { animation: screen-in .22s cubic-bezier(.2, .7, .2, 1) both; }
+.btn, .lnk, .row, .back { transition: transform .12s ease, background-color .15s ease, color .15s ease, border-color .15s ease; }
+.btn:active, .lnk:active { transform: scale(.985); }
+@media (prefers-reduced-motion: reduce) { .home, .run, .done, .sheet { animation: none; } .btn, .lnk, .row, .back { transition: none; } }
+
+/* extra surfaces in this page */
+.page, .sheet, .card { background: #0b0e13; color: #f1f4f3; }
+.safety { background: #12161c; border-color: rgba(241,244,243,.14); color: #ccd1cf; }
+.safety-h { color: #12b981; }
+.tb-h { color: #f1f4f3; }
+.tb-when, .dg-lab, .dg-why, .dg-miss, .mile { color: #8a9199; }
+.rep-target { color: #8a9199; }
+.rep-now { color: #12b981; }
+.dg-eh { color: #a9b0b6; }
+@keyframes screen-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.page > * { animation: screen-in .22s cubic-bezier(.2,.7,.2,1) both; }
+.btn, .lnk, .row, .back { transition: background-color .15s ease, color .15s ease, border-color .15s ease, transform .12s ease; }
+.btn:active, .lnk:active { transform: scale(.985); }
+@media (prefers-reduced-motion: reduce) { .page > * { animation: none; } }
 
 </style>
 </head>
