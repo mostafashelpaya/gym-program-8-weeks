@@ -467,6 +467,15 @@ body{font-size:15px;line-height:1.55}
 .btn .bi-ar{margin:0!important;opacity:.85!important}
 .lnk .bi-ar{opacity:.8}
 
+/* runner top bar: stacked, each run isolated */
+.run-top{display:flex!important;align-items:center;gap:10px;padding:10px 14px!important}
+.run-top .back{flex:none;background:transparent!important;border:0!important;color:var(--c-ink-2)!important;font-size:16px!important;min-height:36px;padding:0 6px!important}
+.run-meta{flex:1 1 auto;min-width:0}
+.run-meta .bi{display:flex!important;flex-direction:column!important;gap:1px!important}
+.run-meta .bi-en{font-family:var(--c-mono)!important;font-size:10px!important;letter-spacing:.1em!important;text-transform:uppercase;color:var(--c-muted)!important;white-space:nowrap}
+.run-meta .bi-ar{font-family:var(--c-ar)!important;font-size:11px!important;color:var(--c-muted)!important;direction:rtl!important;unicode-bidi:isolate!important;text-align:left!important;white-space:nowrap}
+.run-count{flex:none;font-family:var(--c-mono)!important;font-size:11px!important;color:var(--c-ink-2)!important}
+
 </style>
 </head>
 <body>
