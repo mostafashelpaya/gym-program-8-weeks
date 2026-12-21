@@ -611,6 +611,21 @@ body{font-size:15px;line-height:1.55}
   border-radius:16px!important;padding:16px!important;margin-bottom:12px}
 #root .ph0-h{font-family:'Instrument Serif',Georgia,serif!important;font-size:20px!important;
   font-weight:400!important;color:var(--c-ink)!important;margin:0 0 6px!important;line-height:1.2}
+
+/* header: chip beside the title, meta only where there is room */
+#root .ghdr{display:grid!important;grid-template-columns:auto minmax(0,1fr);column-gap:10px;row-gap:2px;align-items:center}
+#root .ghdr .brand{grid-column:1;grid-row:1}
+#root .ghdr .h-title{grid-column:2;grid-row:1}
+#root .ghdr .gmeta{grid-column:2;grid-row:2;margin:0;font:400 10px/1.4 var(--c-mono);
+  letter-spacing:.1em;text-transform:uppercase;color:var(--c-muted);text-align:left}
+@media (max-width:599px){#root .ghdr .gmeta{display:none}}
+@media (min-width:600px){#root .ghdr .gmeta{grid-column:3;grid-row:1;text-align:right;align-self:start;margin-top:2px}
+  #root .ghdr{grid-template-columns:auto minmax(0,1fr) auto}}
+
+/* navigation chips sit under the header on a phone, in the rail on a laptop */
+#root .page > .links{display:none!important}
+#root .gnav{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 2px}
+@media (min-width:1100px){#root .gnav{display:none!important}}
 </style>
 </head>
 <body>
