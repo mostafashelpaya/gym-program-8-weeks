@@ -516,23 +516,19 @@ body{font-size:15px;line-height:1.55}
 .hero-facts{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:0!important;
   background:var(--c-panel)!important;border:1px solid var(--c-line)!important;border-radius:16px!important;
   padding:2px 16px!important}
-.fact{display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:2px;
+.fact{display:flex!important;flex-direction:row!important;align-items:baseline!important;justify-content:space-between!important;gap:12px!important;
   background:transparent!important;border:0!important;border-bottom:1px solid var(--c-line)!important;
   border-radius:0!important;padding:11px 0!important}
 .fact:last-child{border-bottom:0!important}
-.fact b{font-size:14px!important;font-weight:700!important;color:var(--c-ink)!important;font-family:var(--c-sans)!important;letter-spacing:0}
-.fact span{font-family:var(--c-ar)!important;font-size:12px!important;color:var(--c-muted)!important;margin:0!important;direction:rtl;text-align:left}
-@media (min-width:760px){
-  .hero-facts{grid-template-columns:repeat(3,minmax(0,1fr))!important;padding:0 16px!important}
-  .fact{border-bottom:0!important;border-right:1px solid var(--c-line)!important;padding:14px 0!important}
-  .fact:last-child{border-right:0!important}
-}
+.fact b{font-size:12px!important;font-weight:500!important;color:var(--c-ink)!important;font-family:var(--c-mono)!important;letter-spacing:.06em!important;text-transform:uppercase!important;line-height:1.4}
+.fact span{font-family:var(--c-ar)!important;font-size:12px!important;color:var(--c-muted)!important;margin:0!important;direction:rtl;text-align:right}
+
 
 /* session rows: numbered, like the day rows on the other two */
 .plan{counter-reset:r}
-.plan li{counter-increment:r;grid-template-columns:auto minmax(0,1fr) auto!important;gap:12px!important}
+.plan li{counter-increment:r;grid-template-columns:auto minmax(0,1fr) auto!important;gap:12px!important;align-items:start!important}
 .plan li::before{content:counter(r,decimal-leading-zero);font-family:var(--c-mono);font-size:11px;
-  color:var(--c-muted);align-self:center;letter-spacing:.04em}
+  color:var(--c-muted);align-self:start;margin-top:3px;letter-spacing:.04em}
 .plan .plan-en{font-size:13.5px!important;font-weight:700!important}
 .plan .plan-ar{font-size:12px!important}
 
@@ -543,9 +539,9 @@ body{font-size:15px;line-height:1.55}
 
 /* navigation: chips, like the day chips */
 .links{display:flex!important;gap:8px!important;flex-wrap:wrap;margin:0!important}
-.lnk{flex:0 0 auto!important;min-height:38px!important;height:auto!important;padding:8px 12px!important;
-  border-radius:10px!important;background:var(--c-panel)!important;border:1px solid var(--c-line)!important;
-  color:var(--c-ink-2)!important;font-size:12px!important;font-weight:700!important}
+.lnk{flex:0 0 auto!important;min-height:56px!important;height:auto!important;padding:9px 12px!important;
+  border-radius:12px!important;background:var(--c-panel)!important;border:1px solid var(--c-line-2)!important;
+  color:var(--c-ink-2)!important;font-size:12.5px!important;font-weight:700!important;justify-content:center!important}
 .lnk .bi{display:flex!important;flex-direction:column!important;gap:1px!important;align-items:flex-start!important}
 .lnk .bi-ar{font-family:var(--c-ar)!important;font-size:10.5px!important;color:var(--c-muted)!important;opacity:1!important}
 
@@ -628,8 +624,19 @@ body{font-size:15px;line-height:1.55}
 @media (min-width:1100px){#root .gnav{display:none!important}}
 
 /* the notice strip reads the same on all three pages */
-.ms-personal{font-size:13px!important;line-height:1.4!important;padding:14px 18px!important}
-.ms-personal .ms-ar{font-size:13px!important;line-height:1.45!important}
+.ms-personal{font-size:14px!important;line-height:1.5!important;padding:14px 18px!important}
+.ms-personal .ms-ar{font-size:14px!important;line-height:1.5!important}
+
+/* no light panel inside a dark product */
+#root .hero-wide{display:none!important}
+
+/* the program goal, one card, the same on all three */
+#root .page > .pass{margin:0!important;background:var(--c-panel)!important;border:1px solid var(--c-line)!important;
+  border-bottom:0!important;border-radius:14px 14px 0 0!important;padding:12px 14px 5px!important;
+  font-size:12.5px!important;line-height:1.5!important;color:var(--c-ink-2)!important}
+#root .page > .ar-p{margin:0!important;background:var(--c-panel)!important;border:1px solid var(--c-line)!important;
+  border-top:0!important;border-radius:0 0 14px 14px!important;padding:5px 14px 12px!important;
+  font-size:12.5px!important;line-height:1.5!important;color:var(--c-muted)!important;text-align:left!important}
 </style>
 </head>
 <body>
