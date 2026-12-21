@@ -570,7 +570,7 @@ body{font-size:15px;line-height:1.55}
     position:sticky;top:calc(var(--ms-nh,0px) + 14px);align-self:start;
     background:var(--c-panel);border:1px solid var(--c-line);border-radius:16px;padding:14px;margin-bottom:0!important}
   #root .page > *:not(.ghdr):not(.gside){grid-column:2!important}
-  #root .page > .hero-facts,#root .page > .links{display:none!important}
+  #root .page > .hero-facts,#root .page:has(.gnav:not(:empty)) > .links{display:none!important}
   #root .gside-h{display:flex;align-items:baseline;gap:6px;margin:0 0 10px;padding-bottom:10px;
     border-bottom:1px solid var(--c-line);font-family:var(--c-mono);font-size:10.5px;letter-spacing:.16em;
     text-transform:uppercase;color:var(--c-muted)}
@@ -623,9 +623,13 @@ body{font-size:15px;line-height:1.55}
   #root .ghdr{grid-template-columns:auto minmax(0,1fr) auto}}
 
 /* navigation chips sit under the header on a phone, in the rail on a laptop */
-#root .page > .links{display:none!important}
+#root .page:has(.gnav:not(:empty)) > .links{display:none!important}
 #root .gnav{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 2px}
 @media (min-width:1100px){#root .gnav{display:none!important}}
+
+/* the notice strip reads the same on all three pages */
+.ms-personal{font-size:13px!important;line-height:1.4!important;padding:14px 18px!important}
+.ms-personal .ms-ar{font-size:13px!important;line-height:1.45!important}
 </style>
 </head>
 <body>
