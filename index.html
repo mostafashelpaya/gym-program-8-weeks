@@ -487,6 +487,130 @@ body{font-size:15px;line-height:1.55}
 .btn.go .bi-ar{color:rgba(11,14,19,.82)!important}
 .btn.big-tap .bi-ar span,.btn .bi-ar span{color:inherit!important}
 
+
+/* ===== one shell for all three clients: header, cards, rows, chips, buttons ===== */
+
+/* the share notice: a slim opaque strip at the top, app starts below it */
+.ms-personal{position:fixed!important;inset:0 0 auto 0;z-index:60;margin:0!important;max-width:none!important;
+  padding:8px 18px 9px!important;background:var(--c-bg)!important;border-bottom:1px solid var(--c-line);
+  color:var(--c-muted)!important;font:400 12px/1.45 var(--c-sans)!important;text-align:left!important}
+.ms-personal span{display:block;margin-top:1px;color:var(--c-muted)!important;
+  font:400 12px/1.5 var(--c-ar)!important;text-align:left!important}
+#root .page{padding-top:calc(var(--ms-nh,0px) + 12px)!important}
+#root .page:has(> .run-top){padding-top:var(--ms-nh,0px)!important}
+
+/* header: same sticky opaque bar as the other two pages */
+#root .ghdr{position:sticky;top:var(--ms-nh,0px);z-index:30;display:flex;align-items:center;gap:10px;
+  margin:0 -14px;padding:10px 14px 12px;background:var(--c-bg);border-bottom:1px solid var(--c-line)}
+#root .ghdr .brand{font-size:0!important;margin:0!important;flex:none}
+#root .ghdr .brand::before{width:30px;height:30px;margin:0;border-radius:9px}
+#root .ghdr .h-title{margin:0!important;min-width:0}
+#root .ghdr .h-title .h-en{font-size:15px!important;line-height:1.25!important;font-weight:800!important;letter-spacing:-.01em}
+#root .ghdr .h-title .h-ar{font-size:12px!important;margin-top:2px!important}
+
+/* runner bar sticks too */
+#root .run-top{position:sticky!important;top:var(--ms-nh,0px);z-index:30;background:var(--c-bg)!important;
+  border-bottom:1px solid var(--c-line)}
+
+/* facts: one card, rows with hairlines, like the summary card on the other two */
+.hero-facts{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:0!important;
+  background:var(--c-panel)!important;border:1px solid var(--c-line)!important;border-radius:16px!important;
+  padding:2px 16px!important}
+.fact{display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:2px;
+  background:transparent!important;border:0!important;border-bottom:1px solid var(--c-line)!important;
+  border-radius:0!important;padding:11px 0!important}
+.fact:last-child{border-bottom:0!important}
+.fact b{font-size:14px!important;font-weight:700!important;color:var(--c-ink)!important;font-family:var(--c-sans)!important;letter-spacing:0}
+.fact span{font-family:var(--c-ar)!important;font-size:12px!important;color:var(--c-muted)!important;margin:0!important;direction:rtl;text-align:left}
+@media (min-width:760px){
+  .hero-facts{grid-template-columns:repeat(3,minmax(0,1fr))!important;padding:0 16px!important}
+  .fact{border-bottom:0!important;border-right:1px solid var(--c-line)!important;padding:14px 0!important}
+  .fact:last-child{border-right:0!important}
+}
+
+/* session rows: numbered, like the day rows on the other two */
+.plan{counter-reset:r}
+.plan li{counter-increment:r;grid-template-columns:auto minmax(0,1fr) auto!important;gap:12px!important}
+.plan li::before{content:counter(r,decimal-leading-zero);font-family:var(--c-mono);font-size:11px;
+  color:var(--c-muted);align-self:center;letter-spacing:.04em}
+.plan .plan-en{font-size:13.5px!important;font-weight:700!important}
+.plan .plan-ar{font-size:12px!important}
+
+/* primary action: the console's selected treatment, not the bright green */
+.btn.go{background:rgba(141,225,191,.10)!important;color:var(--c-mint)!important;border:1px solid #3a4a3f!important}
+.btn.go .bi-en{color:var(--c-mint)!important}
+.btn.go .bi-ar{color:rgba(141,225,191,.82)!important}
+
+/* navigation: chips, like the day chips */
+.links{display:flex!important;gap:8px!important;flex-wrap:wrap;margin:0!important}
+.lnk{flex:0 0 auto!important;min-height:38px!important;height:auto!important;padding:8px 12px!important;
+  border-radius:10px!important;background:var(--c-panel)!important;border:1px solid var(--c-line)!important;
+  color:var(--c-ink-2)!important;font-size:12px!important;font-weight:700!important}
+.lnk .bi{display:flex!important;flex-direction:column!important;gap:1px!important;align-items:flex-start!important}
+.lnk .bi-ar{font-family:var(--c-ar)!important;font-size:10.5px!important;color:var(--c-muted)!important;opacity:1!important}
+
+/* section headings and cards on the other views */
+.sheet-h{font-family:var(--c-mono)!important;font-size:10.5px!important;letter-spacing:.16em!important;
+  text-transform:uppercase;color:var(--c-muted)!important}
+.dg-lab,.tb-h,.dg-eh{font-family:var(--c-mono)!important;font-size:10.5px!important;letter-spacing:.14em!important;
+  text-transform:uppercase;color:var(--c-muted)!important}
+.test-block,.dg,.ph{background:var(--c-panel)!important;border:1px solid var(--c-line)!important;
+  border-radius:16px!important;padding:14px 16px!important}
+.test-row{border-bottom:1px solid var(--c-line)!important}
+.test-row:last-child{border-bottom:0!important}
+.closing{font-family:var(--c-mono)!important;font-size:10.5px!important;letter-spacing:.06em;color:var(--c-muted)!important}
+
+/* ===== laptop: the same rail + content column the other two use ===== */
+@media (min-width:1100px){
+  #root .page{display:grid!important;grid-template-columns:264px minmax(0,1fr)!important;
+    column-gap:20px!important;row-gap:0!important;max-width:1200px!important;align-items:start}
+  #root .page > *{margin-bottom:14px!important}
+  #root .ghdr{grid-column:1/-1!important;margin-bottom:0!important}
+  #root .gside{display:block!important;grid-column:1!important;grid-row:2/span 40!important;
+    position:sticky;top:calc(var(--ms-nh,0px) + 14px);align-self:start;
+    background:var(--c-panel);border:1px solid var(--c-line);border-radius:16px;padding:14px;margin-bottom:0!important}
+  #root .page > *:not(.ghdr):not(.gside){grid-column:2!important}
+  #root .page > .hero-facts,#root .page > .links{display:none!important}
+  #root .gside-h{display:flex;align-items:baseline;gap:6px;margin:0 0 10px;padding-bottom:10px;
+    border-bottom:1px solid var(--c-line);font-family:var(--c-mono);font-size:10.5px;letter-spacing:.16em;
+    text-transform:uppercase;color:var(--c-muted)}
+  #root .gside-h-ar{font-family:var(--c-ar);font-size:11px;letter-spacing:0;text-transform:none}
+  #root .gside-nav{display:flex;flex-direction:column;gap:3px}
+  #root .gside-item{display:flex;flex-direction:column;align-items:flex-start;gap:1px;width:100%;text-align:left;
+    background:transparent;border:1px solid transparent;border-radius:10px;padding:9px 10px;
+    color:var(--c-ink-2);font-family:var(--c-sans);font-size:12.5px;font-weight:700;cursor:pointer}
+  #root .gside-item:hover{background:var(--c-panel-2)}
+  #root .gside-item .bi{display:flex!important;flex-direction:column!important;gap:1px!important;align-items:flex-start!important}
+  #root .gside-item .bi-ar{font-family:var(--c-ar)!important;font-size:10.5px!important;color:var(--c-muted)!important;opacity:1!important}
+  #root .gside-facts{margin-top:12px;padding-top:12px;border-top:1px solid var(--c-line)}
+  #root .gside-facts .hero-facts{display:block!important;background:transparent!important;border:0!important;padding:0!important}
+  #root .gside-facts .fact{display:flex!important;flex-direction:row!important;align-items:baseline!important;
+    justify-content:space-between!important;border:0!important;border-bottom:1px solid var(--c-line)!important;
+    padding:8px 0!important}
+  #root .gside-facts .fact:last-child{border-bottom:0!important}
+}
+#root .gside{display:none}
+
+/* a view without the program title still gets the same sticky bar, with its Back */
+#root .ghdr-back{padding:8px 14px!important}
+#root .ghdr-back .back{background:var(--c-panel)!important;border:1px solid var(--c-line)!important;
+  border-radius:10px!important;padding:6px 12px!important;color:var(--c-ink-2)!important;
+  font-size:12px!important;font-weight:700!important;min-height:36px!important}
+#root .ghdr-back .back .bi{display:flex!important;flex-direction:row!important;align-items:center;gap:6px!important}
+#root .ghdr-back .back .bi-ar{font-family:var(--c-ar)!important;font-size:11px!important;color:var(--c-muted)!important}
+
+/* Arabic runs: left-aligned and isolated, exactly as on the other two pages */
+#root [dir=rtl],#root .ar-p,#root .rn-ar,#root .h-ar,#root .today-ar,#root .plan-ar,
+#root .bi-ar,#root .dg-lab{text-align:left!important}
+#root button [dir=rtl]{text-align:inherit!important}
+
+/* card headings: the same serif the Fathy cards use */
+@font-face{font-family:'Instrument Serif';src:url('./InstrumentSerif-400.woff2') format('woff2');
+  font-weight:400;font-style:normal;font-display:swap}
+#root .ph0{background:var(--c-panel)!important;border:1px solid var(--c-line)!important;
+  border-radius:16px!important;padding:16px!important;margin-bottom:12px}
+#root .ph0-h{font-family:'Instrument Serif',Georgia,serif!important;font-size:20px!important;
+  font-weight:400!important;color:var(--c-ink)!important;margin:0 0 6px!important;line-height:1.2}
 </style>
 </head>
 <body>
@@ -1145,5 +1269,6 @@ body{font-size:15px;line-height:1.55}
 })();
 
 </script>
+<script src="./console.js" defer></script>
 </body>
 </html>

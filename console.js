@@ -1,0 +1,77 @@
+/* Console shell for the gym page: the app's brand line and title become the same
+   sticky header the other two client pages use, the share notice becomes the same
+   strip above it, and on a laptop the page's own navigation moves into a sticky
+   rail like theirs. Presentation only: no storage, no keys, no sending. */
+(function () {
+  'use strict';
+  function q(sel, root) { return (root || document).querySelector(sel); }
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  function ar(e, text) { e.lang = 'ar'; e.dir = 'rtl'; if (text != null) e.textContent = text; return e; }
+
+  function wrap() {
+    var page = q('#root .page');
+    if (!page) return;
+    var brand = q(':scope > .brand', page);
+    var title = q(':scope > .h-title', page);
+    var back = q(':scope > .back', page);
+    if (!title && !back) return;
+    var hdr = q(':scope > .ghdr', page);
+    if (!hdr) { hdr = el('header', 'ghdr'); page.insertBefore(hdr, page.firstChild); }
+    if (brand && brand.parentElement !== hdr) hdr.appendChild(brand);
+    if (title && title.parentElement !== hdr) hdr.appendChild(title);
+    if (!title && back && back.parentElement !== hdr) { hdr.className = 'ghdr ghdr-back'; hdr.appendChild(back); }
+    if (title) rail(page, hdr);
+  }
+
+  function rail(page, hdr) {
+    var aside = q(':scope > .gside', page);
+    if (!aside) { aside = el('aside', 'gside'); hdr.after(aside); }
+    if (!q('.gside-h', aside)) {
+      var h = el('p', 'gside-h');
+      h.appendChild(el('span', null, 'This program'));
+      h.appendChild(ar(el('span', 'gside-h-ar'), 'البرنامج'));
+      aside.appendChild(h);
+    }
+    var nav = q('.gside-nav', aside);
+    if (!nav) { nav = el('nav', 'gside-nav'); aside.appendChild(nav); }
+    var acts = [];
+    [].slice.call(page.querySelectorAll(':scope > .links [data-act]')).forEach(function (b) {
+      acts.push(b.getAttribute('data-act'));
+    });
+    var sig = acts.join(',');
+    if (nav.dataset.sig !== sig) {
+      nav.innerHTML = '';
+      [].slice.call(page.querySelectorAll(':scope > .links [data-act]')).forEach(function (b) {
+        var c = b.cloneNode(true);
+        c.className = 'gside-item';
+        nav.appendChild(c);
+      });
+      nav.dataset.sig = sig;
+    }
+    var facts = q('.hero-facts', page);
+    var holder = q('.gside-facts', aside);
+    if (facts && !holder) { holder = el('div', 'gside-facts'); aside.appendChild(holder); }
+    if (facts && holder && holder.dataset.src !== '1') {
+      holder.innerHTML = '';
+      var copy = facts.cloneNode(true);
+      copy.removeAttribute('class');
+      holder.appendChild(copy);
+      holder.dataset.src = '1';
+    }
+  }
+
+  function notice() {
+    var n = q('.ms-personal');
+    var h = n ? Math.ceil(n.getBoundingClientRect().height) : 0;
+    document.documentElement.style.setProperty('--ms-nh', h + 'px');
+  }
+  function all() { wrap(); notice(); }
+  var root = document.getElementById('root');
+  if (root) new MutationObserver(wrap).observe(root, { childList: true, subtree: true });
+  all();
+  addEventListener('resize', notice);
+  addEventListener('load', all);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(notice);
+  setTimeout(notice, 300);
+  setTimeout(notice, 1200);
+})();
