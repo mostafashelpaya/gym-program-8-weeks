@@ -8,6 +8,8 @@
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
   function ar(e, text) { e.lang = 'ar'; e.dir = 'rtl'; if (text != null) e.textContent = text; return e; }
 
+  var HDR = null;
+
   function wrap() {
     var page = q('#root .page');
     if (!page) return;
@@ -17,10 +19,25 @@
     if (!title && !back) return;
     var hdr = q(':scope > .ghdr', page);
     if (!hdr) { hdr = el('header', 'ghdr'); page.insertBefore(hdr, page.firstChild); }
-    if (brand && brand.parentElement !== hdr) hdr.appendChild(brand);
-    if (title && title.parentElement !== hdr) hdr.appendChild(title);
-    if (!title && back && back.parentElement !== hdr) { hdr.className = 'ghdr ghdr-back'; hdr.appendChild(back); }
-    if (title) { rail(page, hdr); nav(page, hdr); meta(page, hdr); }
+    if (title) {
+      if (brand && brand.parentElement !== hdr) hdr.appendChild(brand);
+      if (title && title.parentElement !== hdr) hdr.appendChild(title);
+      rail(page, hdr); nav(page, hdr); meta(page, hdr);
+      if (q('.h-title', hdr)) HDR = hdr.cloneNode(true);
+      return;
+    }
+    /* inner views keep the same program header; the back chip moves into the page */
+    if (back) {
+      if (HDR) { hdr.className = 'ghdr'; if (hdr.innerHTML !== HDR.innerHTML) hdr.innerHTML = HDR.innerHTML; }
+      var head = q(':scope > .pagehead', page);
+      var sheet = q(':scope > .sheet-h', page);
+      if (sheet) {
+        if (!head) { head = el('div', 'pagehead'); sheet.parentElement.insertBefore(head, sheet); }
+        if (back.parentElement !== head) head.appendChild(back);
+      } else if (back.parentElement !== hdr && !q('.back', hdr)) {
+        hdr.appendChild(back);
+      }
+    }
   }
 
   function rail(page, hdr) {
