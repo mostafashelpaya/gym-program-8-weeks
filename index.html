@@ -644,6 +644,29 @@ body{font-size:15px;line-height:1.55}
 #root .page img{display:none!important}
 #root figure.fig{display:none!important}
 #root .dg-chip{background:var(--c-panel-2)!important;color:var(--c-ink-2)!important;border:1px solid var(--c-line)!important}
+
+/* figures redrawn in the dark system: same strokes, same weights, dark plate */
+#root figure.fig{display:block!important;margin:0!important;background:var(--c-panel)!important;
+  border:1px solid var(--c-line)!important;border-radius:16px!important;overflow:hidden}
+#root figure.fig svg{display:block;width:100%;height:auto}
+#root figure.fig svg rect[fill="#F6F2EC"]{fill:#14181b!important}
+#root figure.fig svg [fill="#E2DCD1"]{fill:#2a3134!important}
+#root figure.fig svg [stroke="#E2DCD1"]{stroke:#2a3134!important}
+#root figure.fig svg [fill="#3A3733"]{fill:#e7e4de!important}
+#root figure.fig svg [stroke="#3A3733"]{stroke:#e7e4de!important}
+#root .pagehead{display:flex!important;align-items:center;gap:8px;margin:2px 0 10px}
+#root .back.wide,#root .pagehead .back{display:inline-flex!important;align-items:center;gap:8px;
+  min-height:0!important;padding:7px 12px!important;border-radius:999px!important;
+  border:1px solid var(--c-line-2)!important;background:var(--c-panel)!important;width:auto!important}
+#root .pagehead .back .bi{display:flex!important;flex-direction:row!important;gap:6px!important;align-items:baseline!important}
+#root .pagehead .back .bi-ar{font-size:11px!important;color:var(--c-muted)!important}
+#root .sheet-h{font-size:22px!important;font-weight:800!important;letter-spacing:-.01em;margin:0 0 4px!important}
+#root .page a[target="_blank"]{display:flex!important;align-items:center!important;gap:8px!important;
+  margin:10px 0!important;padding:10px 12px!important;border-radius:10px!important;
+  border:1px solid rgba(141,225,191,.35)!important;background:rgba(141,225,191,.08)!important;
+  color:var(--c-mint)!important;font-size:12.5px!important;font-weight:600!important;text-decoration:none!important}
+#root .page a[target="_blank"] .bi{display:flex!important;flex-direction:row!important;gap:8px!important;align-items:baseline!important}
+#root .page a[target="_blank"] .bi-ar{color:rgba(141,225,191,.75)!important;font-size:11.5px!important}
 </style>
 </head>
 <body>
